@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>Airflow Schedule Check</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#193345;background:#f1f5f4;font:16px/1.5 system-ui}
+main{max-width:960px;margin:auto;padding:6vh 5vw}h1{font-size:clamp(28px,5vw,48px);letter-spacing:-.05em;margin:.25em 0}
+small{letter-spacing:.14em;font-weight:750;color:#096653}section{background:white;border:1px solid #cfdcdb;border-radius:14px;margin:22px 0;padding:22px}
+.flex{display:flex;gap:14px;flex-wrap:wrap;align-items:end}button,select,input{max-width:100%;font:inherit;padding:10px;border-radius:7px;border:1px solid #91aaa8;background:white;color:inherit}
+button{cursor:pointer;font-weight:650;padding:10px 17px}button.primary{background:#066853;color:white}button:hover{filter:brightness(.93)}
+select{display:block;margin-top:6px;width:100%}label{flex:1;min-width:145px}p{margin:8px 0 18px}#error{color:#a62913}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:15px}td,th{padding:11px;border-bottom:1px solid #dce6e4;overflow-wrap:anywhere}th{background:#e5f3ef}
+td:last-child{color:#953b10;font-weight:600}#summary{flex:1;font-weight:750;font-size:20px;min-width:200px}.scroll{overflow:auto;margin-top:18px}footer{font-size:14px}
+</style>
+<main>
+<small>MECHANICAL BIM &nbsp; / &nbsp; QUALITY CHECK</small>
+<h1>Airflow Schedule Check</h1>
+<p>Check equipment tags and airflow values before sharing a Revit schedule.</p>
+<section>
+<p><strong>Choose a schedule export</strong><br>CSV, TSV or tab-delimited TXT · Processed locally in this browser</p>
+<div class="flex"><input type="file" id="file" aria-label="Schedule export" accept=".txt,.csv,.tsv"><button id="sample">Try sample data</button></div>
+<div id="mapping" hidden>
+<p id="source"></p>
+<div class="flex"><label>Equipment tag<select id="tag"></select></label><label>Airflow<select id="flow"></select></label><button id="run" class="primary">Check schedule</button></div>
+</div>
+<div id="error" role="alert"></div>
+</section>
+<section id="results" hidden>
+<div class="flex"><div id="summary" role="status"></div><button id="save">Download findings</button></div>
+<div class="scroll"><table><thead><tr><th>Line</th><th>Tag</th><th>Airflow</th><th>Finding</th></tr></thead><tbody id="findings"></tbody></table></div>
+<p id="note"></p>
+</section>
+<footer>For itemized schedules with unique tags and positive design airflow. Review exceptions against the model. This tool does not assess engineering adequacy.</footer>
+</main>
+<script src="checker.js"></script><script src="app.js"></script>
+</html>

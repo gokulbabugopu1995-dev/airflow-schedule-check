@@ -1,0 +1,8 @@
+Mark,Level,Air Flow
+AHU-01,Roof,4200 CFM
+FCU-02,Level 1,250 L/s
+fcu-02,Level 2,0
+,Level 3,375 CFM
+FCU-04,Level 3,
+FCU-05,Level 4,TBC
+FCU-06,Level 5,320 m³/h
